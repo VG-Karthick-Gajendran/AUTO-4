@@ -1,0 +1,54 @@
+parameters:
+- name: browser
+  displayName: 'Browser Options'
+  type: string
+  default: 'chrome'
+  values:
+  - 'chrome'
+  - 'edge'
+  - 'firefox'
+
+trigger:
+  branches:
+    include:
+      - main
+
+jobs:
+- deployment: DeployToWindowsVM
+  displayName: 'Deploy and Run Tests'
+  pool:
+    name: 'AZURE AUTO TEST FW POOL'
+  environment:
+    name: 'VG Automation Testing Framework'
+  timeoutInMinutes: 200
+  strategy:
+    runOnce:
+      deploy:
+        steps:
+        - checkout: self
+
+        - script: |
+            echo "Install Robot Framework and dependencies"            
+            pip install -r requirements-dev.txt
+          displayName: 'Install Dependencies'
+
+        - script: |
+            echo "Run Robot Framework Tests"
+            robot --variable BROWSER_NAME:${{ parameters.browser }} -x outputxunit.xml -d reports -i Demo VLMS4.2.SP4_Regression
+            displayName: 'Run Robot Framework Tests'
+
+        - task: PublishTestResults@2
+          displayName: 'Publish Test Results'
+          condition: succeededOrFailed()
+          inputs:
+            testResultsFormat: 'JUnit'
+            testResultsFiles: 'reports/outputxunit.xml'
+            testRunTitle: 'TestRun_$(Build.Repository.Name)_$(Build.BuildNumber)'
+
+        - task: PublishBuildArtifacts@1
+          displayName: 'Publish Robotframework Logs'
+          condition: succeededOrFailed()
+          inputs:
+            PathtoPublish: 'reports'
+            ArtifactName: 'reports'
+            publishLocation: 'Container'

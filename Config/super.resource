@@ -1,0 +1,46 @@
+*** Settings ***
+Documentation     This super.resource file has all imported Libraries and Resources
+Library           Collections
+Library           DateTime
+Library           String
+Library           OperatingSystem
+Library           SeleniumLibrary
+Library           RetryFailed
+Library           Pdf2TextLibrary
+Library           ScreenCapLibrary
+Library           ../Library/CustomLibrary.py
+Library           ../Library/report.py
+Library           ../Library/prerequisiteLibrary.py
+Resource          common_variables.resource
+Resource          ../ObjectRepository/Web/buttons.resource
+Resource          ../ObjectRepository/Web/icons.resource
+Resource          ../ObjectRepository/Web/labels.resource
+Resource          ../ObjectRepository/Web/textboxes.resource
+Resource          ../ObjectRepository/Web/iframes.resource
+Resource          ../ObjectRepository/Web/dropdowns.resource
+Resource          ../ObjectRepository/Web/radiobuttons.resource
+Resource          ../ObjectRepository/Web/checkboxes.resource
+Resource          ../ObjectRepository/Web/images.resource
+Resource          ../ObjectRepository/Web/links.resource
+Resource          ../ObjectRepository/Web/prerequsitesObjectRepo.resource
+Resource          ../ObjectRepository/web/Executionvariables.resource
+Resource          ../ObjectRepository/web/VLMS xpath.resource
+Resource          ../ObjectRepository/web/Assesmentvariables.resource
+Resource          ../ObjectRepository/Web/DesignManager.resource
+Resource          ../Keywords/Web/common.resource
+Resource          ../Keywords/Web/content_menu.resource
+Resource          ../Keywords/Web/system.resource
+Resource          ../Keywords/Web/assessment.resource
+Resource          ../Keywords/Web/component.resource
+Resource          ../Keywords/Web/home.resource
+Resource          ../Keywords/Web/login.resource
+Resource          ../Keywords/Web/trace_matrix.resource
+Resource          ../Keywords/Web/ccr.resource
+Resource          ../Keywords/Web/project.resource
+Resource          ../Keywords/Web/report.resource
+Resource          ../Keywords/Web/execution.resource
+Resource          ../Keywords/Web/risk.resource
+Resource          ../Keywords/Web/design.resource
+Resource          ../Keywords/Web/prerequsiteKeywords.resource
+Resource          ../Keywords/Web/vault.resource
+Resource          ../Keywords/Web/admin.resource

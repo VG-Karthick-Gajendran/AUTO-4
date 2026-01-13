@@ -1,0 +1,6 @@
+--variable BROWSER_NAME:Chrome
+--variable BASE_URL:https://vgval.valgenesis.us/VGV4V2/Login/Login.aspx
+--variable USER:harvey
+--variable USER_PASSWORD:welcome@3
+--variable APPROVER:richard
+--variable APPROVER_PASSWORD:welcome@2

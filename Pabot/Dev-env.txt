@@ -1,0 +1,6 @@
+--variable BROWSER_NAME:Edge
+--variable BASE_URL:https://vlmsdev.valgenesis.in/VGV4V2SP2AUTDM/default.aspx#
+--variable USER:guestuser1
+--variable USER_PASSWORD:guest1
+--variable APPROVER:guestuser2
+--variable APPROVER_PASSWORD:guest2
